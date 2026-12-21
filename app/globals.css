@@ -95,3 +95,6 @@ body{overflow-x:hidden}
 .hero:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(circle at 85% 10%,rgba(226,169,32,.26),transparent 55%),radial-gradient(circle at 0 100%,rgba(226,169,32,.10),transparent 50%),var(--bg);border-bottom:1px solid var(--line)}
 .btns.sm .btn{min-width:0;flex:1;width:auto;padding:10px 8px}
 .enq{box-shadow:0 0 0 100vmax var(--s1);clip-path:inset(0 -100vmax)}
+select{font:inherit;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--tx);width:100%}select:focus{outline:3px solid var(--gold);outline-offset:2px}
+.est{background:rgba(226,169,32,.1);border:1px solid rgba(226,169,32,.5);border-radius:14px;padding:14px 16px;display:grid;gap:2px;color:var(--mu)}.est b{font-size:28px;color:var(--gold2);line-height:1.2}.est small{font-size:13px}
+@media(min-width:700px){.enq form .est{grid-column:1/-1}}
