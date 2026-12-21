@@ -132,7 +132,7 @@ export function Trust() {
         <li><b>Experienced local drivers</b> who know the roads</li>
         <li><b>Local business</b> in Gadhinglaj, owner Mr. Ram Mohite</li>
       </ul>
-      <p><a className="btn b-out" href={REVIEWS_URL} target="_blank" rel="noopener">See our Google reviews</a></p>
+      <p><a className="btn b-out" href={REVIEWS_URL} target="_blank" rel="noopener">Review us on Google</a></p>
       </div><div>
       <h3>Find us in Gadhinglaj</h3>
       <iframe className="map" title="Mohite Tours & Travels, Gadhinglaj" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30666.86657904791!2d74.32185265!3d16.22818615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc0f0970a0b2eb7%3A0x6b876fc1b3026dd0!2sGadhinglaj%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" />
