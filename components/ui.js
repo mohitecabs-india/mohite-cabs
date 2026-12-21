@@ -8,9 +8,10 @@ export const CallBtn = ({ label = "Call Now", cls = "b-call" }) => (
 );
 export const Btns = ({ url }) => (<div className="btns"><WaBtn url={url} /><CallBtn /></div>);
 
-export function Hero({ h1, mr, sub, url, chips }) {
+export function Hero({ h1, mr, sub, url, chips, eyebrow = "Gadhinglaj · Kolhapur · 24x7" }) {
   return (
     <section className="hero">
+      <p className="eyebrow">{eyebrow}</p>
       <h1>{h1}</h1>
       <p className="mr">{mr}</p>
       <p className="sub">{sub}</p>
@@ -19,6 +20,22 @@ export function Hero({ h1, mr, sub, url, chips }) {
     </section>
   );
 }
+
+export const Stats = () => (
+  <div className="stats">
+    <div className="stat"><b>500+</b><span>Trips completed</span></div>
+    <div className="stat"><b>24x7</b><span>Day &amp; night service</span></div>
+    <div className="stat"><b>Toll</b><span>Included in one-way fares</span></div>
+    <div className="stat"><b>₹0</b><span>Extra night charges</span></div>
+  </div>
+);
+export const Cta = ({ url }) => (
+  <div className="cta">
+    <h2>Your cab is one tap away</h2>
+    <p>Call or WhatsApp Mr. Ram Mohite with pickup, drop and date. We reply fast.</p>
+    <Btns url={url} />
+  </div>
+);
 
 export function FareTable({ rows, caption, note }) {
   const cell = (v) => typeof v === "string" ? v : v ? `₹${v.toLocaleString("en-IN")}` : <a className="fc" href={TEL}>Call for fare</a>;
@@ -42,7 +59,7 @@ function Car({ name, type, seats, lug, img, gal, msg }) {
   return (
     <article className="car">
       <div className="ph">
-        <svg className="csvg" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 40l8-16c2-4 6-6 10-6h50c5 0 9 2 12 6l12 12c4 1 6 4 6 8v4H8z" fill="#cfd8e3" /><circle cx="34" cy="46" r="8" fill="#334155" /><circle cx="92" cy="46" r="8" fill="#334155" /></svg>
+        <svg className="csvg" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 40l8-16c2-4 6-6 10-6h50c5 0 9 2 12 6l12 12c4 1 6 4 6 8v4H8z" fill="#3a3f4b" /><circle cx="34" cy="46" r="8" fill="#e2a920" /><circle cx="92" cy="46" r="8" fill="#e2a920" /></svg>
         {img && <img src={`/img/${img}.webp`} alt={`Mohite Tours & Travels ${name}`} width="800" height="500" loading="lazy" />}
       </div>
       <h3>{name} <span>{type}</span></h3>
