@@ -92,7 +92,7 @@ footer{background:#040507;border-top:1px solid var(--line);color:var(--mu);paddi
 @media(max-width:380px){h1{font-size:26px}.logo b{letter-spacing:.4px}}
 body{overflow-x:hidden}
 .hero{background:none!important;border-bottom:0;isolation:isolate}
-.hero:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(circle at 85% 10%,rgba(226,169,32,.26),transparent 55%),radial-gradient(circle at 0 100%,rgba(226,169,32,.10),transparent 50%),var(--bg);border-bottom:1px solid var(--line)}
+.hero{clip-path:inset(0 -100vmax)}.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 85% 10%,rgba(226,169,32,.26),transparent 55%),radial-gradient(circle at 0 100%,rgba(226,169,32,.10),transparent 50%),var(--bg);box-shadow:0 0 0 100vmax var(--bg)}
 .btns.sm .btn{min-width:0;flex:1;width:auto;padding:10px 8px}
 .enq{box-shadow:0 0 0 100vmax var(--s1);clip-path:inset(0 -100vmax)}
 select{font:inherit;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--tx);width:100%}select:focus{outline:3px solid var(--gold);outline-offset:2px}
@@ -101,3 +101,5 @@ select{font:inherit;min-height:50px;padding:10px 12px;border:1px solid var(--lin
 input[type=date]{color-scheme:dark;cursor:pointer;min-height:50px}
 
 .csvg{width:72%;max-width:300px}.car .ph{background:radial-gradient(circle at 50% 40%,rgba(226,169,32,.16),transparent 65%),var(--s2)}
+.btns.sm .btn{white-space:nowrap;font-size:15px;padding:10px 6px;gap:6px}
+@media(max-width:359px){.sticky .btn{font-size:14px;gap:4px}.logo b{display:none}}
