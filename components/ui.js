@@ -1,0 +1,123 @@
+import { TEL, WA_DEFAULT, waLink, REVIEWS_URL } from "../lib/config";
+
+export const WaBtn = ({ url = WA_DEFAULT, label = "WhatsApp Now", cls = "b-wa" }) => (
+  <a className={`btn ${cls}`} href={url} target="_blank" rel="noopener">&#128172; {label}</a>
+);
+export const CallBtn = ({ label = "Call Now", cls = "b-call" }) => (
+  <a className={`btn ${cls}`} href={TEL}>&#128222; {label}</a>
+);
+export const Btns = ({ url }) => (<div className="btns"><WaBtn url={url} /><CallBtn /></div>);
+
+export function Hero({ h1, mr, sub, url, chips }) {
+  return (
+    <section className="hero">
+      <h1>{h1}</h1>
+      <p className="mr">{mr}</p>
+      <p className="sub">{sub}</p>
+      <Btns url={url} />
+      <p className="chips">{(chips || ["24x7", "Toll included", "No extra night charges", "Cash / UPI"]).map((c) => <span key={c}>{c}</span>)}</p>
+    </section>
+  );
+}
+
+export function FareTable({ rows, caption, note }) {
+  const cell = (v) => typeof v === "string" ? v : v ? `₹${v.toLocaleString("en-IN")}` : <a className="fc" href={TEL}>Call for fare</a>;
+  return (
+    <>
+      <div className="tw">
+        <table>
+          <caption className="sr">{caption}</caption>
+          <thead><tr><th>Route</th><th>Dzire<small>4 seats</small></th><th>Ertiga<small>6-7 seats</small></th></tr></thead>
+          <tbody>{rows.map(([r, d, e]) => <tr key={r}><td>{r}</td><td>{cell(d)}</td><td>{cell(e)}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p className="note">{note}</p>
+    </>
+  );
+}
+export const ONEWAY_NOTE = "One-way fares include toll. Where a range is shown, call for the exact fare. Parking extra if applicable.";
+export const GEN_NOTE = "Call for exact fare. Parking and entry fees extra if applicable.";
+
+function Car({ name, type, seats, lug, img, gal, msg }) {
+  return (
+    <article className="car">
+      <div className="ph">
+        <svg className="csvg" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 40l8-16c2-4 6-6 10-6h50c5 0 9 2 12 6l12 12c4 1 6 4 6 8v4H8z" fill="#cfd8e3" /><circle cx="34" cy="46" r="8" fill="#334155" /><circle cx="92" cy="46" r="8" fill="#334155" /></svg>
+        {img && <img src={`/img/${img}.webp`} alt={`Mohite Tours & Travels ${name}`} width="800" height="500" loading="lazy" />}
+      </div>
+      <h3>{name} <span>{type}</span></h3>
+      <ul><li>{seats}</li><li>AC &amp; sanitized</li><li>{lug}</li><li>Experienced local driver</li></ul>
+      {gal && <div className="gal">{gal.map((g) => <img key={g} src={`/img/${g}.webp`} alt={`${name} interior`} width="480" height="300" loading="lazy" />)}</div>}
+      <div className="btns sm"><WaBtn url={waLink(msg)} label="WhatsApp" /><CallBtn label="Call" /></div>
+    </article>
+  );
+}
+export function Cars({ title = "Our Cars" }) {
+  return (
+    <section id="cars">
+      <h2>{title}</h2><p className="mr">आमच्या गाड्या</p>
+      <div className="grid2">
+        <Car name="Swift Dzire" type="Sedan" seats="4 seats" lug="Boot space for 2-3 bags" msg="Hi, I need a Swift Dzire. Pickup: ___ Drop: ___ Date: ___" />
+        <Car name="Maruti Ertiga" type="SUV" seats="6-7 seats" lug="Roomy for family luggage" img="ertiga" gal={["ertiga-front", "ertiga-dash", "ertiga-rear"]} msg="Hi, I need a Maruti Ertiga. Pickup: ___ Drop: ___ Date: ___" />
+        <Car name="Toyota Innova Crysta" type="SUV, on request" seats="7 seats" lug="Large boot, ideal for big groups" img="crysta" gal={["crysta-seat1", "crysta-seat2"]} msg="Hi, I need an Innova Crysta. Pickup: ___ Drop: ___ Date: ___" />
+      </div>
+      <p className="note">Other cars available on request, just ask.</p>
+    </section>
+  );
+}
+
+export function Faq() {
+  const items = [
+    ["Is it one-way fare?", "Yes. On one-way cabs you pay the one-way fare only, not the return trip. Toll is included in the one-way fares shown."],
+    ["Are there extra charges at night?", "No. Night pickups cost the same as the standard fare. We are available 24x7."],
+    ["Do I need to book in advance?", "Advance booking is best, especially for airport drops and long routes. Call or WhatsApp us with pickup, drop and date. For urgent rides, call and we will send the nearest car."],
+    ["How can I pay?", "You can pay by cash or UPI."],
+  ];
+  return (
+    <section id="faq"><h2>FAQ</h2><p className="mr">नेहमी विचारले जाणारे प्रश्न</p>
+      {items.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+    </section>
+  );
+}
+
+export function Trust() {
+  return (
+    <section id="trust">
+      <h2>Why Book With Mohite Tours &amp; Travels</h2><p className="mr">आमच्यासोबत का प्रवास करावा</p>
+      <p className="hl">500+ trips completed</p>
+      <ul className="ticks">
+        <li><b>24x7 service</b>, day or night, no extra night charges</li>
+        <li><b>Toll included</b> in one-way fares</li>
+        <li><b>Sanitized AC cars</b> every trip</li>
+        <li><b>Experienced local drivers</b> who know the roads</li>
+        <li><b>Local business</b> in Gadhinglaj, owner Mr. Ram Mohite</li>
+      </ul>
+      <p><a className="btn b-out" href={REVIEWS_URL} target="_blank" rel="noopener">See our Google reviews</a></p>
+      <h3>Find us in Gadhinglaj</h3>
+      <iframe className="map" title="Mohite Tours & Travels, Gadhinglaj" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30666.86657904791!2d74.32185265!3d16.22818615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc0f0970a0b2eb7%3A0x6b876fc1b3026dd0!2sGadhinglaj%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" />
+      <p className="addr">Mohite Tours &amp; Travels, Gadhinglaj, Kolhapur district, Maharashtra</p>
+    </section>
+  );
+}
+
+export function Header() {
+  return (
+    <header className="top">
+      <a className="logo" href="/"><img src="/img/logo.webp" alt="Mohite Tours & Travels logo" width="40" height="40" /><span>Mohite<b>Tours &amp; Travels</b></span></a>
+      <nav><a href="/local-taxi">Local Taxi</a><a href="/one-way-cab">One-Way Cab</a><a href="/tours">Tours</a></nav>
+      <a className="hcall" href={TEL}>&#128222; 84595 50087</a>
+    </header>
+  );
+}
+export function Footer({ wa }) {
+  return (
+    <>
+      <footer>
+        <p><b>Mohite Tours &amp; Travels</b><br />Gadhinglaj, Kolhapur district, Maharashtra<br />Phone / WhatsApp: <a href={TEL}>+91 84595 50087</a><br />Email: <a href="mailto:ramumohite600@gmail.com">ramumohite600@gmail.com</a></p>
+        <p><a href="/">Home</a> · <a href="/local-taxi">Local Taxi</a> · <a href="/one-way-cab">One-Way Cab</a> · <a href="/tours">Tours</a> · <a href="/privacy-policy">Privacy Policy</a></p>
+        <p className="cp">&copy; Mohite Tours &amp; Travels. Available 24x7.</p>
+      </footer>
+      <div className="sticky"><WaBtn url={wa} /><CallBtn /></div>
+    </>
+  );
+}
