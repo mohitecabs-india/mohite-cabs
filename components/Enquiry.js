@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { WA_NUMBER, ADS } from "../lib/config";
 import { conv } from "../lib/track";
 import { PLACES, estimate } from "../lib/fares";
@@ -7,6 +7,8 @@ import { PLACES, estimate } from "../lib/fares";
 const OTHER = "Other";
 export default function Enquiry({ ctx = "Home" }) {
   const [err, setErr] = useState("");
+  const [min, setMin] = useState("");
+  useEffect(() => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); setMin(d.toISOString().slice(0, 10)); }, []);
   const [car, setCar] = useState("Dzire");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -43,7 +45,7 @@ export default function Enquiry({ ctx = "Home" }) {
         {from === OTHER && <label>Pickup place<input value={fromO} onChange={(e) => setFromO(e.target.value)} placeholder="Type pickup place" /></label>}
         {to === OTHER && <label>Drop place<input value={toO} onChange={(e) => setToO(e.target.value)} placeholder="Type drop place" /></label>}
         <label>Car<select name="car" value={car} onChange={(e) => setCar(e.target.value)}><option value="Dzire">Swift Dzire (4 seats)</option><option value="Ertiga">Maruti Ertiga (6-7 seats)</option></select></label>
-        <label>Date<input name="date" type="date" required /></label>
+        <label>Date<input name="date" type="date" min={min} required onClick={(e) => { try { e.currentTarget.showPicker(); } catch (x) {} }} /></label>
         <div className="est" aria-live="polite">
           {known ? (est ? <><span>Estimated fare, {car}</span><b>{est}</b><small>One-way, toll included. Final fare confirmed on WhatsApp.</small></> : <><span>{car}: {from} to {to}</span><b>Call for fare</b><small>Send on WhatsApp and we will reply with the fare.</small></>) : <span>Select pickup and drop to see the estimated fare.</span>}
         </div>
