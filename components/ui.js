@@ -64,7 +64,7 @@ function Car({ name, type, badge, seats, price, img, gal, msg }) {
   return (
     <article className="car">
       <div className="ph">
-        <svg className="csvg" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 40l8-16c2-4 6-6 10-6h50c5 0 9 2 12 6l12 12c4 1 6 4 6 8v4H8z" fill="#3a3f4b" /><circle cx="34" cy="46" r="8" fill="#e2a920" /><circle cx="92" cy="46" r="8" fill="#e2a920" /></svg>
+        <svg className="csvg" viewBox="0 0 240 110" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3b404c" /><stop offset="1" stopColor="#20232b" /></linearGradient></defs><ellipse cx="120" cy="98" rx="100" ry="6" fill="#000" opacity=".35" /><path d="M10 74 L18 60 Q22 53 31 51 L72 46 L98 26 Q102 23 108 23 L150 23 Q156 23 161 27 L186 46 L214 52 Q226 54 228 65 L230 76 Q230 82 224 82 L16 82 Q10 82 10 76 Z" fill="url(#cg)" stroke="#e2a920" strokeWidth="2" strokeLinejoin="round" /><path d="M101 30 L112 30 L112 45 L84 45 Z M118 30 L148 30 L170 45 L118 45 Z" fill="#0d0f13" stroke="#e2a920" strokeWidth="1" opacity=".95" /><rect x="214" y="58" width="10" height="5" rx="2" fill="#f6cd57" /><rect x="12" y="62" width="7" height="5" rx="2" fill="#c0392b" /><path d="M20 70 L222 70" stroke="#e2a920" strokeWidth="1.2" opacity=".6" /><g><circle cx="62" cy="82" r="16" fill="#0b0c10" stroke="#e2a920" strokeWidth="2" /><circle cx="62" cy="82" r="7" fill="#e2a920" /><circle cx="180" cy="82" r="16" fill="#0b0c10" stroke="#e2a920" strokeWidth="2" /><circle cx="180" cy="82" r="7" fill="#e2a920" /></g></svg>
         {img && <img src={`/img/${img}.webp`} alt={`Mohite Tours & Travels ${name}`} width="800" height="500" loading="lazy" />}
         <span className="badge">{badge}</span>
       </div>
