@@ -103,3 +103,10 @@ input[type=date]{color-scheme:dark;cursor:pointer;min-height:50px}
 .csvg{width:72%;max-width:300px}.car .ph{background:radial-gradient(circle at 50% 40%,rgba(226,169,32,.16),transparent 65%),var(--s2)}
 .btns.sm .btn{white-space:nowrap;font-size:15px;padding:10px 6px;gap:6px}
 @media(max-width:359px){.sticky .btn{font-size:14px;gap:4px}.logo b{display:none}}
+.cta{width:calc(100% - 32px);max-width:860px;margin:20px auto 48px!important;padding:34px 20px;text-align:center}
+.cta h2{font-size:clamp(24px,5vw,36px)}
+.cta p{max-width:520px;margin:10px auto 22px}
+.cta .btns{max-width:none;justify-content:center;align-items:center;margin:0 auto}
+.cta .btn{flex:0 1 240px}
+@media(max-width:699px){.cta{padding:26px 16px}.cta .btns{flex-direction:column}.cta .btn{flex:none;width:100%;max-width:360px}}
+@media(min-width:700px){.cta{padding:44px 28px}.cta .btns{flex-direction:row;gap:16px}}
