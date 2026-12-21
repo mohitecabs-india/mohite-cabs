@@ -1,4 +1,4 @@
-import { Hero, Stats, Cta, FareTable, Cars, Faq, Trust, Footer, ONEWAY_NOTE } from "../components/ui";
+import { Hero, Gallery, Stats, Cta, FareTable, Cars, Faq, Trust, Footer, ONEWAY_NOTE } from "../components/ui";
 import Enquiry from "../components/Enquiry";
 import { HOME_ROWS } from "../lib/data";
 import { WA_DEFAULT } from "../lib/config";
@@ -23,6 +23,7 @@ export default function Home() {
         </div>
       </section>
       <Cars />
+      <Gallery />
       <Enquiry ctx="Home" />
       <Trust />
       <Faq />
