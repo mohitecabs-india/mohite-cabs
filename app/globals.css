@@ -98,3 +98,4 @@ body{overflow-x:hidden}
 select{font:inherit;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--tx);width:100%}select:focus{outline:3px solid var(--gold);outline-offset:2px}
 .est{background:rgba(226,169,32,.1);border:1px solid rgba(226,169,32,.5);border-radius:14px;padding:14px 16px;display:grid;gap:2px;color:var(--mu)}.est b{font-size:28px;color:var(--gold2);line-height:1.2}.est small{font-size:13px}
 @media(min-width:700px){.enq form .est{grid-column:1/-1}}
+input[type=date]{color-scheme:dark;cursor:pointer;min-height:50px}
