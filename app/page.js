@@ -1,4 +1,4 @@
-import { Hero, FareTable, Cars, Faq, Trust, Footer, ONEWAY_NOTE } from "../components/ui";
+import { Hero, Stats, Cta, FareTable, Cars, Faq, Trust, Footer, ONEWAY_NOTE } from "../components/ui";
 import Enquiry from "../components/Enquiry";
 import { HOME_ROWS } from "../lib/data";
 import { WA_DEFAULT } from "../lib/config";
@@ -7,6 +7,7 @@ export default function Home() {
   return (
     <>
       <Hero h1="Taxi & One-Way Cabs from Kolhapur, Belgaum & Gadhinglaj" mr="कोल्हापूर, बेळगाव आणि गडहिंग्लज येथून टॅक्सी व वन-वे कॅब" sub="Ertiga & Dzire • 24x7 • Sanitized AC cars" url={WA_DEFAULT} />
+      <Stats />
       <section id="fares"><h2>Fares (One Way, Toll Included)</h2><p className="mr">भाडे दर, टोल समाविष्ट</p>
         <FareTable rows={HOME_ROWS} caption="Taxi fares" note={ONEWAY_NOTE} />
         <p><a className="btn b-out" href="/one-way-cab">See all one-way fares</a></p>
@@ -25,6 +26,7 @@ export default function Home() {
       <Enquiry ctx="Home" />
       <Trust />
       <Faq />
+      <Cta url={WA_DEFAULT} />
       <Footer wa={WA_DEFAULT} />
     </>
   );

@@ -9,7 +9,7 @@ export const metadata = {
   description: "Taxi and one-way cabs from Kolhapur, Belgaum, Gadhinglaj and Sangli. Ertiga and Dzire, sanitized AC cars, toll included, 24x7. Call or WhatsApp +91 84595 50087.",
   icons: { icon: "/img/logo.webp" },
 };
-export const viewport = { width: "device-width", initialScale: 1, themeColor: "#0b3d91" };
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#07080b" };
 
 const ld = { "@context": "https://schema.org", "@type": "TaxiService", name: "Mohite Tours & Travels", telephone: "+918459550087", email: "ramumohite600@gmail.com", image: "/img/logo.webp", address: { "@type": "PostalAddress", addressLocality: "Gadhinglaj", addressRegion: "Maharashtra", addressCountry: "IN" }, areaServed: ["Kolhapur", "Gadhinglaj", "Belagavi", "Sangli"], openingHours: "Mo-Su 00:00-23:59" };
 
